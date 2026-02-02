@@ -1,0 +1,206 @@
+---
+description: shadcn/ui - copy-paste components built on Radix + Tailwind
+globs: "**/*.tsx,**/*.jsx,components/ui/**"
+alwaysApply: false
+---
+
+# shadcn/ui
+
+shadcn/ui is not a component library—it's a collection of beautifully designed, accessible components you copy into your project. Built on Radix UI + Tailwind CSS.
+
+**When to use shadcn/ui:**
+- You want beautiful, accessible components immediately
+- You need full control (you own the code)
+- You're using Tailwind CSS
+- You want to customize without fighting a library
+
+**When to use something else:**
+- You don't want to manage component code yourself
+- You need very specific components not in the collection
+- You're not using Tailwind
+
+## Setup
+
+```bash
+# Initialize shadcn/ui in your project
+npx shadcn@latest init
+
+# Add components as needed
+npx shadcn@latest add button
+npx shadcn@latest add dialog
+npx shadcn@latest add dropdown-menu
+```
+
+Components are copied to `components/ui/`.
+
+## Using Components
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Open Dialog</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Dialog Title</DialogTitle>
+          <DialogDescription>Dialog description here.</DialogDescription>
+        </DialogHeader>
+        <p>Dialog body content.</p>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+## Common Components
+
+### Button Variants
+
+```tsx
+<Button>Default</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link">Link</Button>
+<Button size="sm">Small</Button>
+<Button size="lg">Large</Button>
+```
+
+### Form with Input
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<div className="grid gap-2">
+  <Label htmlFor="email">Email</Label>
+  <Input id="email" type="email" placeholder="you@example.com" />
+</div>
+```
+
+### Card
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Card Title</CardTitle>
+    <CardDescription>Card description</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p>Card content here.</p>
+  </CardContent>
+</Card>
+```
+
+### Dropdown Menu
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Options</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+### Tabs
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Account settings here.</TabsContent>
+  <TabsContent value="password">Password settings here.</TabsContent>
+</Tabs>
+```
+
+## Customization
+
+Since you own the code, customize directly:
+
+```tsx
+// components/ui/button.tsx
+const buttonVariants = cva(
+  "inline-flex items-center justify-center rounded-md text-sm font-medium...",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // Add your own variants
+        brand: "bg-brand-500 text-white hover:bg-brand-600",
+      },
+    },
+  }
+);
+```
+
+## Theming
+
+shadcn/ui uses CSS variables for theming. Edit `globals.css`:
+
+```css
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  /* ... */
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  /* ... */
+}
+```
+
+## File Structure
+
+```
+components/
+└── ui/
+    ├── button.tsx
+    ├── card.tsx
+    ├── dialog.tsx
+    └── ...
+lib/
+└── utils.ts    # cn() helper for class merging
+```

@@ -1,0 +1,217 @@
+---
+description: Framer Motion animation patterns and best practices
+globs: "**/*.tsx,**/*.jsx"
+alwaysApply: false
+---
+
+# Framer Motion
+
+Framer Motion is the go-to animation library for React. It makes complex animations simple with a declarative API.
+
+**When to use Framer Motion:**
+- You need smooth, physics-based animations
+- Page transitions and layout animations
+- Gesture-based interactions (drag, hover, tap)
+- Complex animation sequences
+
+**When to use something else:**
+- Simple CSS transitions are enough (use Tailwind's `transition-*`)
+- Performance-critical animations (consider CSS or GSAP)
+
+## Installation
+
+```bash
+npm install framer-motion
+```
+
+## Basic Animation
+
+```tsx
+import { motion } from 'framer-motion';
+
+// Animate on mount
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.3 }}
+>
+  Fades in and slides up
+</motion.div>
+```
+
+## Common Patterns
+
+### Fade In
+
+```tsx
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.5 }}
+>
+  Content
+</motion.div>
+```
+
+### Slide In
+
+```tsx
+<motion.div
+  initial={{ x: -100, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{ type: "spring", stiffness: 100 }}
+>
+  Slides in from left
+</motion.div>
+```
+
+### Scale on Hover
+
+```tsx
+<motion.button
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  className="px-4 py-2 bg-blue-500 text-white rounded"
+>
+  Click me
+</motion.button>
+```
+
+### Exit Animation
+
+```tsx
+import { AnimatePresence, motion } from 'framer-motion';
+
+function Modal({ isOpen, onClose }) {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50"
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            className="bg-white p-6 rounded-lg"
+          >
+            Modal content
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+```
+
+### Staggered Children
+
+```tsx
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 },
+};
+
+<motion.ul variants={container} initial="hidden" animate="show">
+  {items.map((i) => (
+    <motion.li key={i} variants={item}>
+      {i}
+    </motion.li>
+  ))}
+</motion.ul>
+```
+
+### Layout Animation
+
+```tsx
+// Automatically animate layout changes
+<motion.div layout className="...">
+  {expanded && <div>Extra content</div>}
+</motion.div>
+
+// Shared layout animation (morphing between states)
+<motion.div layoutId="unique-id">
+  Content that can morph between locations
+</motion.div>
+```
+
+## Gestures
+
+### Drag
+
+```tsx
+<motion.div
+  drag
+  dragConstraints={{ left: 0, right: 300, top: 0, bottom: 200 }}
+  className="w-20 h-20 bg-blue-500 rounded cursor-grab"
+/>
+```
+
+### Scroll-Triggered
+
+```tsx
+import { motion, useScroll, useTransform } from 'framer-motion';
+
+function ParallaxImage() {
+  const { scrollYProgress } = useScroll();
+  const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
+
+  return <motion.img style={{ y }} src="..." />;
+}
+```
+
+## Page Transitions (Next.js)
+
+```tsx
+// app/template.tsx (App Router)
+'use client';
+import { motion } from 'framer-motion';
+
+export default function Template({ children }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ease: 'easeInOut', duration: 0.3 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+```
+
+## Performance Tips
+
+1. **Use `layout` sparingly** - It's powerful but can be expensive
+2. **Prefer `transform` properties** - `x`, `y`, `scale`, `rotate` are GPU-accelerated
+3. **Avoid animating width/height** - Use `scale` instead when possible
+4. **Use `will-change` hint** for complex animations:
+   ```tsx
+   <motion.div style={{ willChange: 'transform' }}>
+   ```
+
+## Transition Types
+
+```tsx
+// Spring (natural feeling)
+transition={{ type: "spring", stiffness: 100, damping: 10 }}
+
+// Tween (predictable timing)
+transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+
+// Inertia (momentum-based)
+transition={{ type: "inertia", velocity: 50 }}
+```

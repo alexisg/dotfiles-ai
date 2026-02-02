@@ -6,40 +6,40 @@ alwaysApply: false
 
 # Vanilla CSS
 
+Plain CSS (or SCSS) without frameworks. You have full control but need to manage organization yourself.
+
+**When to use vanilla CSS:**
+- Small projects or prototypes
+- You need full control over every detail
+- Complex animations and transitions
+- Learning CSS fundamentals
+
+**When to use something else:**
+- Large projects with many contributors (consider CSS Modules for scoping)
+- Rapid iteration (Tailwind is faster)
+
 ## BEM Naming Convention
 
+BEM (Block, Element, Modifier) prevents naming conflicts:
+
 ```css
-/* Block */
+/* Block - the component itself */
 .card { }
 
-/* Element (part of block) */
+/* Element - part of the block (use double underscore) */
 .card__header { }
 .card__body { }
 .card__footer { }
 
-/* Modifier (variation) */
+/* Modifier - variation of block or element (use double hyphen) */
 .card--featured { }
 .card--compact { }
 .card__header--large { }
 ```
 
-## File Organization
+## CSS Custom Properties (Variables)
 
-```
-styles/
-├── base/
-│   ├── reset.css
-│   ├── typography.css
-│   └── variables.css
-├── components/
-│   ├── button.css
-│   └── card.css
-├── layouts/
-│   └── grid.css
-└── main.css (imports all)
-```
-
-## CSS Custom Properties
+Define your design tokens in `:root`:
 
 ```css
 :root {
@@ -64,19 +64,44 @@ styles/
 }
 ```
 
+## File Organization
+
+```
+styles/
+├── base/
+│   ├── reset.css       # CSS reset/normalize
+│   ├── typography.css  # Font styles
+│   └── variables.css   # CSS custom properties
+├── components/
+│   ├── button.css
+│   └── card.css
+├── layouts/
+│   └── grid.css
+└── main.css           # Imports all the above
+```
+
 ## Media Queries
 
+Mobile-first breakpoints:
+
 ```css
-/* Mobile-first breakpoints */
-@media (min-width: 640px) { /* sm */ }
-@media (min-width: 768px) { /* md */ }
-@media (min-width: 1024px) { /* lg */ }
-@media (min-width: 1280px) { /* xl */ }
+/* Base styles (mobile) */
+.container { padding: 1rem; }
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .container { padding: 2rem; }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .container { padding: 3rem; }
+}
 ```
 
 ## Avoid
 
-- IDs for styling (use classes)
-- !important (specificity issues)
-- Deep nesting (max 3 levels)
-- Overly specific selectors
+- **IDs for styling** - Use classes (IDs have too high specificity)
+- **!important** - Fix the specificity issue instead
+- **Deep nesting** - Keep selectors at 3 levels max
+- **Overly specific selectors** - `.nav ul li a` is fragile

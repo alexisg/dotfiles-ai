@@ -1,6 +1,18 @@
 # Continuous Improvement Workflow
 
-A meta-workflow for evolving your AI-assisted development setup over time.
+How to evolve your AI-assisted development setup over time.
+
+## Getting Started
+
+If you're new to this system:
+
+**Day 1:** Copy relevant rules from this repo to your project
+**Week 1:** Note patterns as you work (instructions you repeat, corrections you make)
+**Week 2:** Create your first custom rule based on a pattern you noticed
+**Month 1:** Establish a weekly review habit
+**Ongoing:** Continuous refinement
+
+The goal isn't perfection—it's gradual improvement. Even a few well-crafted rules can significantly improve your AI-assisted workflow.
 
 ## The Improvement Loop
 
@@ -104,45 +116,6 @@ ai-templates/
 - Are there new capabilities to leverage?
 - Has your stack or preferences changed?
 
-## Practical Templates
-
-### Session Notes Template
-```markdown
-## Session: [Date]
-
-### Repeated Instructions
-- [Instruction I gave multiple times]
-
-### Corrections Made
-- [What I corrected and why]
-
-### What Worked Well
-- [Successful patterns]
-
-### Rule Ideas
-- [ ] [Potential rule to create]
-```
-
-### Rule Review Template
-```markdown
-## Rule Review: [Rule Name]
-
-**Usage:** How often used this month?
-**Effectiveness:** 1-5 rating
-**Issues:** Any problems encountered?
-**Action:** Keep / Refine / Remove / Merge
-```
-
-### Skill Effectiveness Template
-```markdown
-## Skill Review: [Skill Name]
-
-**Triggers correctly?** Yes / Sometimes / No
-**Output quality?** Good / Needs refinement / Poor
-**Missing steps?** [List any]
-**Improvement ideas:** [List any]
-```
-
 ## Quick Reference
 
 ### Daily
@@ -164,12 +137,41 @@ ai-templates/
 - Remove obsolete patterns
 - Add new capabilities
 
-## Getting Started
+## Templates
 
-**Day 1:** Copy relevant rules from this repo to your project
-**Week 1:** Note patterns as you work
-**Week 2:** Create your first custom rule
-**Month 1:** Establish weekly review habit
-**Ongoing:** Continuous refinement
+### Session Notes
+```markdown
+## Session: [Date]
 
-The goal isn't perfection—it's gradual improvement. Even a few well-crafted rules can significantly improve your AI-assisted workflow.
+### Repeated Instructions
+- [Instruction I gave multiple times]
+
+### Corrections Made
+- [What I corrected and why]
+
+### What Worked Well
+- [Successful patterns]
+
+### Rule Ideas
+- [ ] [Potential rule to create]
+```
+
+### Rule Review
+```markdown
+## Rule Review: [Rule Name]
+
+**Usage:** How often used this month?
+**Effectiveness:** 1-5 rating
+**Issues:** Any problems encountered?
+**Action:** Keep / Refine / Remove / Merge
+```
+
+### Skill Review
+```markdown
+## Skill Review: [Skill Name]
+
+**Triggers correctly?** Yes / Sometimes / No
+**Output quality?** Good / Needs refinement / Poor
+**Missing steps?** [List any]
+**Improvement ideas:** [List any]
+```

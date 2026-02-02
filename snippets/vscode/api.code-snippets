@@ -1,4 +1,50 @@
 {
+  "Simple Fetch GET": {
+    "prefix": "fetchget",
+    "body": [
+      "const response = await fetch('${1:/api/endpoint}');",
+      "const data = await response.json();",
+      "console.log(data);"
+    ],
+    "description": "Simple GET request (quickest way to fetch data)"
+  },
+  "Simple Fetch POST": {
+    "prefix": "fetchsend",
+    "body": [
+      "const response = await fetch('${1:/api/endpoint}', {",
+      "  method: 'POST',",
+      "  headers: { 'Content-Type': 'application/json' },",
+      "  body: JSON.stringify({ ${2:key}: ${3:value} }),",
+      "});",
+      "const data = await response.json();"
+    ],
+    "description": "Simple POST request (send data to server)"
+  },
+  "Fetch with Loading State": {
+    "prefix": "fetchload",
+    "body": [
+      "const [data, setData] = useState(null);",
+      "const [loading, setLoading] = useState(true);",
+      "const [error, setError] = useState(null);",
+      "",
+      "useEffect(() => {",
+      "  fetch('${1:/api/endpoint}')",
+      "    .then(res => res.json())",
+      "    .then(data => {",
+      "      setData(data);",
+      "      setLoading(false);",
+      "    })",
+      "    .catch(err => {",
+      "      setError(err.message);",
+      "      setLoading(false);",
+      "    });",
+      "}, []);",
+      "",
+      "if (loading) return <div>Loading...</div>;",
+      "if (error) return <div>Error: {error}</div>;"
+    ],
+    "description": "Fetch with loading and error states (good for beginners)"
+  },
   "Fetch with Error Handling": {
     "prefix": "fetcherr",
     "body": [
@@ -78,7 +124,7 @@
       "  }",
       "}"
     ],
-    "description": "API client class with typed methods"
+    "description": "API client class with typed methods (advanced)"
   },
   "Next.js Server Action": {
     "prefix": "serveraction",
@@ -106,7 +152,7 @@
       "  }",
       "}"
     ],
-    "description": "Next.js Server Action"
+    "description": "Next.js Server Action (Next.js only)"
   },
   "Next.js Route Handler": {
     "prefix": "routehandler",
@@ -126,7 +172,7 @@
       "  }",
       "}"
     ],
-    "description": "Next.js Route Handler"
+    "description": "Next.js Route Handler (Next.js only)"
   },
   "TanStack Query Hook": {
     "prefix": "usequery",
@@ -144,7 +190,7 @@
       "  });",
       "}"
     ],
-    "description": "TanStack Query hook"
+    "description": "TanStack Query hook (requires @tanstack/react-query)"
   },
   "TanStack Mutation Hook": {
     "prefix": "usemutation",
@@ -170,6 +216,6 @@
       "  });",
       "}"
     ],
-    "description": "TanStack Mutation hook"
+    "description": "TanStack Mutation hook (requires @tanstack/react-query)"
   }
 }

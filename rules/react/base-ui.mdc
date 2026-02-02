@@ -1,0 +1,153 @@
+---
+description: Base UI - headless components from MUI team
+globs: "**/*.tsx,**/*.jsx"
+alwaysApply: false
+---
+
+# Base UI
+
+Base UI is a library of headless ("unstyled") React components from the MUI team. Similar to Radix, you get accessible behavior without imposed styling.
+
+**When to use Base UI:**
+- You want headless components with a simpler API than Radix
+- You're already using MUI and want consistency
+- You prefer hooks-based API options
+
+**When to use something else:**
+- You want the Radix ecosystem/community (larger)
+- You need more component variety (Radix has more primitives)
+
+## Installation
+
+```bash
+npm install @base-ui-components/react
+```
+
+## Basic Pattern
+
+Base UI uses a slot-based pattern:
+
+```tsx
+import { Button } from '@base-ui-components/react/button';
+
+// Simple usage
+<Button className="px-4 py-2 bg-blue-500 text-white rounded">
+  Click me
+</Button>
+
+// With render prop for custom element
+<Button render={<a href="/link" />} className="...">
+  Link styled as button
+</Button>
+```
+
+## Common Components
+
+### Dialog/Modal
+
+```tsx
+import { Dialog } from '@base-ui-components/react/dialog';
+
+<Dialog.Root>
+  <Dialog.Trigger className="px-4 py-2 bg-blue-500 text-white rounded">
+    Open Dialog
+  </Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop className="fixed inset-0 bg-black/50" />
+    <Dialog.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg">
+      <Dialog.Title className="text-lg font-semibold">Title</Dialog.Title>
+      <Dialog.Description>Description text here.</Dialog.Description>
+      <Dialog.Close className="mt-4 px-4 py-2 bg-gray-200 rounded">
+        Close
+      </Dialog.Close>
+    </Dialog.Popup>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+### Menu
+
+```tsx
+import { Menu } from '@base-ui-components/react/menu';
+
+<Menu.Root>
+  <Menu.Trigger className="px-4 py-2 bg-white border rounded">
+    Options
+  </Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup className="bg-white rounded-lg shadow-lg p-1 min-w-[160px]">
+        <Menu.Item className="px-3 py-2 hover:bg-gray-100 rounded cursor-pointer">
+          Edit
+        </Menu.Item>
+        <Menu.Item className="px-3 py-2 hover:bg-gray-100 rounded cursor-pointer">
+          Delete
+        </Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+### Tabs
+
+```tsx
+import { Tabs } from '@base-ui-components/react/tabs';
+
+<Tabs.Root defaultValue="one">
+  <Tabs.List className="flex border-b">
+    <Tabs.Tab value="one" className="px-4 py-2 data-[selected]:border-b-2 data-[selected]:border-blue-500">
+      Tab One
+    </Tabs.Tab>
+    <Tabs.Tab value="two" className="px-4 py-2 data-[selected]:border-b-2 data-[selected]:border-blue-500">
+      Tab Two
+    </Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="one" className="p-4">Content for tab one</Tabs.Panel>
+  <Tabs.Panel value="two" className="p-4">Content for tab two</Tabs.Panel>
+</Tabs.Root>
+```
+
+### Tooltip
+
+```tsx
+import { Tooltip } from '@base-ui-components/react/tooltip';
+
+<Tooltip.Root>
+  <Tooltip.Trigger className="underline cursor-help">
+    Hover me
+  </Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup className="bg-gray-900 text-white px-2 py-1 rounded text-sm">
+        Tooltip content
+      </Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
+```
+
+## Styling with Data Attributes
+
+Base UI exposes state via data attributes:
+
+```css
+[data-selected] { /* selected state */ }
+[data-disabled] { /* disabled state */ }
+[data-open] { /* open state */ }
+[data-pressed] { /* pressed state */ }
+```
+
+With Tailwind:
+```tsx
+<Tabs.Tab className="data-[selected]:bg-blue-500 data-[selected]:text-white">
+```
+
+## Differences from Radix
+
+| Feature | Base UI | Radix |
+|---------|---------|-------|
+| API style | Simpler, flatter | More nested compound components |
+| Positioning | `Positioner` component | Built into Portal |
+| State attributes | `data-selected`, `data-open` | `data-state="active"` |
+| Ecosystem | Newer, smaller | Larger, more resources |

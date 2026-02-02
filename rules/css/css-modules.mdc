@@ -6,16 +6,28 @@ alwaysApply: false
 
 # CSS Modules
 
+CSS Modules let you write traditional CSS but with automatic scoping—class names are made unique so they won't conflict with styles elsewhere in your app.
+
+**When to use CSS Modules:**
+- You prefer writing traditional CSS
+- You want clear separation between styles and markup
+- You need complex selectors or animations
+
+**When to use something else:**
+- Rapid prototyping (Tailwind is faster)
+- Very simple styling needs (vanilla CSS might be simpler)
+
 ## File Naming
 
+Keep CSS Modules next to their components:
 ```
-Component.tsx
-Component.module.css
+Button.tsx
+Button.module.css
 ```
 
 ## Class Naming
 
-Use camelCase for class names (they become JS properties):
+Use camelCase for class names (they become JavaScript properties):
 
 ```css
 /* Component.module.css */
@@ -33,6 +45,7 @@ Use camelCase for class names (they become JS properties):
 ```
 
 ```tsx
+// In your component
 import styles from './Component.module.css';
 
 <div className={styles.container}>
@@ -41,6 +54,8 @@ import styles from './Component.module.css';
 ```
 
 ## Composing Styles
+
+Reuse base styles with `composes`:
 
 ```css
 .button {
@@ -62,6 +77,8 @@ import styles from './Component.module.css';
 
 ## Conditional Classes
 
+Use `classnames` or `clsx` library:
+
 ```tsx
 import cn from 'classnames'; // or clsx
 
@@ -73,14 +90,16 @@ import cn from 'classnames'; // or clsx
 
 ## Global Styles
 
+For styles that need to escape scoping:
+
 ```css
-/* For truly global styles */
+/* Truly global styles */
 :global(.some-global-class) {
   /* styles */
 }
 
-/* Or scope to component */
+/* Override external library styles */
 .wrapper :global(.external-lib-class) {
-  /* override external library styles */
+  color: red;
 }
 ```

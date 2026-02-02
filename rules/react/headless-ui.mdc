@@ -1,0 +1,203 @@
+---
+description: Headless UI - Tailwind Labs accessible components
+globs: "**/*.tsx,**/*.jsx"
+alwaysApply: false
+---
+
+# Headless UI
+
+Headless UI is from Tailwind Labs—unstyled, accessible components designed to work seamlessly with Tailwind CSS.
+
+**When to use Headless UI:**
+- You're using Tailwind CSS (best integration)
+- You want simple, clean APIs
+- You need the core components (Menu, Dialog, Listbox, etc.)
+
+**When to use something else:**
+- You need more components (Radix has more variety)
+- You're not using Tailwind (Radix or Base UI may be better fits)
+
+## Installation
+
+```bash
+npm install @headlessui/react
+```
+
+## Basic Pattern
+
+Headless UI uses a clean compound component pattern:
+
+```tsx
+import { Dialog } from '@headlessui/react';
+import { useState } from 'react';
+
+function MyDialog() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setIsOpen(true)}>Open</button>
+      
+      <Dialog open={isOpen} onClose={() => setIsOpen(false)} className="relative z-50">
+        <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
+        <div className="fixed inset-0 flex items-center justify-center p-4">
+          <Dialog.Panel className="bg-white rounded-lg p-6 max-w-md">
+            <Dialog.Title className="text-lg font-medium">Title</Dialog.Title>
+            <Dialog.Description className="text-gray-500">
+              Description here.
+            </Dialog.Description>
+            <button onClick={() => setIsOpen(false)} className="mt-4 px-4 py-2 bg-blue-500 text-white rounded">
+              Close
+            </button>
+          </Dialog.Panel>
+        </div>
+      </Dialog>
+    </>
+  );
+}
+```
+
+## Common Components
+
+### Menu (Dropdown)
+
+```tsx
+import { Menu } from '@headlessui/react';
+
+<Menu as="div" className="relative">
+  <Menu.Button className="px-4 py-2 bg-white border rounded">
+    Options
+  </Menu.Button>
+  <Menu.Items className="absolute mt-1 bg-white rounded-lg shadow-lg p-1 min-w-[160px]">
+    <Menu.Item>
+      {({ active }) => (
+        <button className={`w-full text-left px-3 py-2 rounded ${active ? 'bg-blue-500 text-white' : ''}`}>
+          Edit
+        </button>
+      )}
+    </Menu.Item>
+    <Menu.Item>
+      {({ active }) => (
+        <button className={`w-full text-left px-3 py-2 rounded ${active ? 'bg-blue-500 text-white' : ''}`}>
+          Delete
+        </button>
+      )}
+    </Menu.Item>
+  </Menu.Items>
+</Menu>
+```
+
+### Listbox (Select)
+
+```tsx
+import { Listbox } from '@headlessui/react';
+import { useState } from 'react';
+
+const people = [
+  { id: 1, name: 'Wade Cooper' },
+  { id: 2, name: 'Arlene Mccoy' },
+];
+
+function MyListbox() {
+  const [selected, setSelected] = useState(people[0]);
+
+  return (
+    <Listbox value={selected} onChange={setSelected}>
+      <Listbox.Button className="w-full px-4 py-2 text-left bg-white border rounded">
+        {selected.name}
+      </Listbox.Button>
+      <Listbox.Options className="absolute mt-1 bg-white rounded-lg shadow-lg py-1">
+        {people.map((person) => (
+          <Listbox.Option
+            key={person.id}
+            value={person}
+            className={({ active }) => `px-4 py-2 cursor-pointer ${active ? 'bg-blue-500 text-white' : ''}`}
+          >
+            {person.name}
+          </Listbox.Option>
+        ))}
+      </Listbox.Options>
+    </Listbox>
+  );
+}
+```
+
+### Tabs
+
+```tsx
+import { Tab } from '@headlessui/react';
+
+<Tab.Group>
+  <Tab.List className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
+    <Tab className={({ selected }) => `px-4 py-2 rounded-lg ${selected ? 'bg-white shadow' : ''}`}>
+      Tab 1
+    </Tab>
+    <Tab className={({ selected }) => `px-4 py-2 rounded-lg ${selected ? 'bg-white shadow' : ''}`}>
+      Tab 2
+    </Tab>
+  </Tab.List>
+  <Tab.Panels className="mt-2">
+    <Tab.Panel className="p-4">Content 1</Tab.Panel>
+    <Tab.Panel className="p-4">Content 2</Tab.Panel>
+  </Tab.Panels>
+</Tab.Group>
+```
+
+### Disclosure (Accordion)
+
+```tsx
+import { Disclosure } from '@headlessui/react';
+
+<Disclosure>
+  {({ open }) => (
+    <>
+      <Disclosure.Button className="w-full px-4 py-2 text-left bg-gray-100 rounded">
+        {open ? '−' : '+'} Section Title
+      </Disclosure.Button>
+      <Disclosure.Panel className="px-4 py-2">
+        Content goes here.
+      </Disclosure.Panel>
+    </>
+  )}
+</Disclosure>
+```
+
+## Render Props Pattern
+
+Headless UI uses render props to expose state:
+
+```tsx
+<Menu.Item>
+  {({ active, disabled }) => (
+    <button className={active ? 'bg-blue-500' : ''}>
+      Item
+    </button>
+  )}
+</Menu.Item>
+```
+
+Available states vary by component:
+- `active` - Currently highlighted/focused
+- `selected` - Currently selected
+- `disabled` - Disabled state
+- `open` - Open/closed state
+
+## Transitions
+
+Built-in transition support:
+
+```tsx
+import { Transition } from '@headlessui/react';
+
+<Transition
+  show={isOpen}
+  enter="transition duration-100 ease-out"
+  enterFrom="transform scale-95 opacity-0"
+  enterTo="transform scale-100 opacity-100"
+  leave="transition duration-75 ease-out"
+  leaveFrom="transform scale-100 opacity-100"
+  leaveTo="transform scale-95 opacity-0"
+>
+  <div>Animated content</div>
+</Transition>
+```

@@ -6,18 +6,29 @@ paths:
 
 # React Spectrum (S2)
 
+React Spectrum is Adobe's design system and component library. It provides accessible, well-designed components that follow Adobe's design language.
+
+**When to use React Spectrum:**
+- Building Adobe-related products or integrations
+- You want accessible components out of the box
+- You prefer a complete design system over assembling your own
+
+**When to use something else:**
+- You need highly custom designs (Spectrum is opinionated)
+- You're not in the Adobe ecosystem
+
 ## Using React Spectrum MCP
 
-When connected, use these tools:
-- `list_s2_pages` - Browse available documentation
-- `get_s2_page` - Get component documentation
-- `search_s2_icons` - Find icons by name
-- `search_s2_illustrations` - Find illustrations
+When connected, ask the AI to:
+- "List available React Spectrum components"
+- "Show me how to use the Button component"
+- "Find icons related to settings"
+- "What illustrations are available?"
 
-## Component Usage
+## Basic Usage
 
 ```tsx
-import {Button, TextField, Flex} from '@adobe/react-spectrum';
+import { Button, TextField, Flex } from '@adobe/react-spectrum';
 
 function Form() {
   return (
@@ -29,44 +40,54 @@ function Form() {
 }
 ```
 
-## Common Patterns
+## Layout
 
-### Layout
+Spectrum uses size tokens for consistent spacing:
+
 ```tsx
+// Flex layout
 <Flex direction="column" gap="size-200" alignItems="start">
+  {children}
+</Flex>
+
+// Grid layout
 <Grid columns={['1fr', '1fr']} gap="size-200">
+  {children}
+</Grid>
 ```
 
-### Forms
+## Forms
+
 ```tsx
 <Form validationBehavior="native">
   <TextField label="Email" type="email" isRequired />
-  <Button type="submit" variant="accent">Submit</Button>
+  <TextArea label="Message" />
+  <Button type="submit" variant="accent">Send</Button>
 </Form>
 ```
 
-### Dialogs
+## Dialogs
+
 ```tsx
 <DialogTrigger>
-  <Button>Open</Button>
+  <Button>Open Dialog</Button>
   <Dialog>
-    <Heading>Title</Heading>
-    <Content>Body content</Content>
+    <Heading>Dialog Title</Heading>
+    <Content>Dialog body content goes here.</Content>
+    <ButtonGroup>
+      <Button variant="secondary">Cancel</Button>
+      <Button variant="accent">Confirm</Button>
+    </ButtonGroup>
   </Dialog>
 </DialogTrigger>
 ```
 
-## Styling
-
-React Spectrum handles styling internally. For customization:
-- Use `UNSAFE_className` sparingly for overrides
-- Use style macros for layout adjustments
-- Check `get_style_macro_property_values` for available properties
-
 ## Accessibility
 
 React Spectrum components are accessible by default:
-- Keyboard navigation built-in
-- ARIA attributes managed
-- Focus handling automatic
+- Keyboard navigation works automatically
+- ARIA attributes are managed for you
+- Focus handling is built-in
 - Screen reader support included
+
+You don't need to add `aria-label` or `role` attributes manually—Spectrum handles it.
