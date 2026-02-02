@@ -1,0 +1,153 @@
+{
+  "React Functional Component": {
+    "prefix": "rfc",
+    "body": [
+      "interface ${1:Component}Props {",
+      "  $2",
+      "}",
+      "",
+      "export function ${1:Component}({ $3 }: ${1:Component}Props) {",
+      "  return (",
+      "    <div>",
+      "      $0",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "React functional component with TypeScript props"
+  },
+  "React Functional Component with forwardRef": {
+    "prefix": "rfcr",
+    "body": [
+      "import { forwardRef } from 'react';",
+      "",
+      "interface ${1:Component}Props {",
+      "  $2",
+      "}",
+      "",
+      "export const ${1:Component} = forwardRef<HTML${3:Div}Element, ${1:Component}Props>(",
+      "  ({ $4 }, ref) => {",
+      "    return (",
+      "      <${5:div} ref={ref}>",
+      "        $0",
+      "      </${5:div}>",
+      "    );",
+      "  }",
+      ");",
+      "",
+      "${1:Component}.displayName = '${1:Component}';"
+    ],
+    "description": "React component with forwardRef"
+  },
+  "useState Hook": {
+    "prefix": "ust",
+    "body": [
+      "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState<${2:string}>($3);"
+    ],
+    "description": "useState hook with TypeScript"
+  },
+  "useEffect Hook": {
+    "prefix": "uef",
+    "body": [
+      "useEffect(() => {",
+      "  $1",
+      "  ",
+      "  return () => {",
+      "    $2",
+      "  };",
+      "}, [$3]);"
+    ],
+    "description": "useEffect hook with cleanup"
+  },
+  "useCallback Hook": {
+    "prefix": "ucb",
+    "body": [
+      "const ${1:callback} = useCallback(() => {",
+      "  $2",
+      "}, [$3]);"
+    ],
+    "description": "useCallback hook"
+  },
+  "useMemo Hook": {
+    "prefix": "umo",
+    "body": [
+      "const ${1:memoized} = useMemo(() => {",
+      "  return $2;",
+      "}, [$3]);"
+    ],
+    "description": "useMemo hook"
+  },
+  "Custom Hook": {
+    "prefix": "hook",
+    "body": [
+      "import { useState, useEffect } from 'react';",
+      "",
+      "export function use${1:HookName}($2) {",
+      "  const [${3:state}, set${3/(.*)/${1:/capitalize}/}] = useState($4);",
+      "",
+      "  useEffect(() => {",
+      "    $5",
+      "  }, [$6]);",
+      "",
+      "  return { ${3:state} };",
+      "}"
+    ],
+    "description": "Custom React hook"
+  },
+  "React Context": {
+    "prefix": "ctx",
+    "body": [
+      "import { createContext, useContext, useState, ReactNode } from 'react';",
+      "",
+      "interface ${1:Name}ContextType {",
+      "  $2",
+      "}",
+      "",
+      "const ${1:Name}Context = createContext<${1:Name}ContextType | undefined>(undefined);",
+      "",
+      "export function ${1:Name}Provider({ children }: { children: ReactNode }) {",
+      "  const [state, setState] = useState($3);",
+      "",
+      "  return (",
+      "    <${1:Name}Context.Provider value={{ $4 }}>",
+      "      {children}",
+      "    </${1:Name}Context.Provider>",
+      "  );",
+      "}",
+      "",
+      "export function use${1:Name}() {",
+      "  const context = useContext(${1:Name}Context);",
+      "  if (context === undefined) {",
+      "    throw new Error('use${1:Name} must be used within a ${1:Name}Provider');",
+      "  }",
+      "  return context;",
+      "}"
+    ],
+    "description": "React Context with provider and hook"
+  },
+  "Controlled Input": {
+    "prefix": "inp",
+    "body": [
+      "<input",
+      "  type=\"${1:text}\"",
+      "  value={${2:value}}",
+      "  onChange={(e) => set${2/(.*)/${1:/capitalize}/}(e.target.value)}",
+      "  placeholder=\"${3:placeholder}\"",
+      "  className=\"$4\"",
+      "/>"
+    ],
+    "description": "Controlled input element"
+  },
+  "Form with onSubmit": {
+    "prefix": "form",
+    "body": [
+      "<form onSubmit={(e) => {",
+      "  e.preventDefault();",
+      "  $1",
+      "}}>",
+      "  $0",
+      "</form>"
+    ],
+    "description": "Form with submit handler"
+  }
+}

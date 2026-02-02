@@ -1,0 +1,123 @@
+{
+  "Flexbox Container": {
+    "prefix": "flex",
+    "body": [
+      "display: flex;",
+      "flex-direction: ${1|row,column|};",
+      "align-items: ${2|center,flex-start,flex-end,stretch|};",
+      "justify-content: ${3|center,flex-start,flex-end,space-between,space-around|};",
+      "gap: ${4:1rem};"
+    ],
+    "description": "Flexbox container properties"
+  },
+  "Grid Container": {
+    "prefix": "grid",
+    "body": [
+      "display: grid;",
+      "grid-template-columns: ${1:repeat(3, 1fr)};",
+      "gap: ${2:1rem};"
+    ],
+    "description": "CSS Grid container"
+  },
+  "CSS Variables Root": {
+    "prefix": "cssvar",
+    "body": [
+      ":root {",
+      "  /* Colors */",
+      "  --color-primary: ${1:#3b82f6};",
+      "  --color-secondary: ${2:#64748b};",
+      "  --color-background: ${3:#ffffff};",
+      "  --color-text: ${4:#1f2937};",
+      "  ",
+      "  /* Spacing */",
+      "  --space-xs: 0.25rem;",
+      "  --space-sm: 0.5rem;",
+      "  --space-md: 1rem;",
+      "  --space-lg: 2rem;",
+      "  --space-xl: 4rem;",
+      "  ",
+      "  /* Typography */",
+      "  --font-sans: system-ui, sans-serif;",
+      "  --font-mono: ui-monospace, monospace;",
+      "}"
+    ],
+    "description": "CSS custom properties root"
+  },
+  "Media Query": {
+    "prefix": "mq",
+    "body": [
+      "@media (min-width: ${1|640px,768px,1024px,1280px|}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Media query breakpoint"
+  },
+  "Dark Mode Media Query": {
+    "prefix": "mqdark",
+    "body": [
+      "@media (prefers-color-scheme: dark) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Dark mode media query"
+  },
+  "BEM Block": {
+    "prefix": "bem",
+    "body": [
+      ".${1:block} {",
+      "  $2",
+      "}",
+      "",
+      ".${1:block}__${3:element} {",
+      "  $4",
+      "}",
+      "",
+      ".${1:block}--${5:modifier} {",
+      "  $6",
+      "}"
+    ],
+    "description": "BEM naming structure"
+  },
+  "Transition": {
+    "prefix": "trans",
+    "body": [
+      "transition: ${1:all} ${2:0.2s} ${3|ease,ease-in,ease-out,ease-in-out|};"
+    ],
+    "description": "CSS transition"
+  },
+  "Box Shadow": {
+    "prefix": "shadow",
+    "body": [
+      "box-shadow: ${1:0} ${2:4px} ${3:6px} ${4:-1px} rgba(0, 0, 0, 0.1);"
+    ],
+    "description": "Box shadow"
+  },
+  "Tailwind Button": {
+    "prefix": "twbtn",
+    "body": [
+      "className=\"px-4 py-2 ${1|bg-blue-600,bg-gray-600,bg-green-600|} text-white font-medium rounded-lg hover:${2|bg-blue-700,bg-gray-700,bg-green-700|} transition-colors\""
+    ],
+    "description": "Tailwind button classes"
+  },
+  "Tailwind Card": {
+    "prefix": "twcard",
+    "body": [
+      "className=\"p-${1:6} bg-white dark:bg-gray-800 rounded-${2|lg,xl,2xl|} shadow-${3|sm,md,lg|}\""
+    ],
+    "description": "Tailwind card classes"
+  },
+  "Tailwind Flex Center": {
+    "prefix": "twcenter",
+    "body": [
+      "className=\"flex items-center justify-center\""
+    ],
+    "description": "Tailwind flex center"
+  },
+  "Tailwind Grid Responsive": {
+    "prefix": "twgrid",
+    "body": [
+      "className=\"grid grid-cols-1 ${1|md:grid-cols-2,md:grid-cols-3|} ${2|lg:grid-cols-3,lg:grid-cols-4|} gap-${3:4}\""
+    ],
+    "description": "Tailwind responsive grid"
+  }
+}

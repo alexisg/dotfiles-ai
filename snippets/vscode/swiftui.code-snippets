@@ -1,0 +1,145 @@
+{
+  "SwiftUI View": {
+    "prefix": "suiview",
+    "body": [
+      "struct ${1:ViewName}: View {",
+      "    var body: some View {",
+      "        $0",
+      "    }",
+      "}",
+      "",
+      "#Preview {",
+      "    ${1:ViewName}()",
+      "}"
+    ],
+    "description": "SwiftUI View with preview"
+  },
+  "SwiftUI View with State": {
+    "prefix": "suistate",
+    "body": [
+      "struct ${1:ViewName}: View {",
+      "    @State private var ${2:state} = ${3:false}",
+      "    ",
+      "    var body: some View {",
+      "        $0",
+      "    }",
+      "}",
+      "",
+      "#Preview {",
+      "    ${1:ViewName}()",
+      "}"
+    ],
+    "description": "SwiftUI View with State"
+  },
+  "SwiftUI View with ViewModel": {
+    "prefix": "suivm",
+    "body": [
+      "struct ${1:ViewName}: View {",
+      "    @StateObject private var viewModel = ${1:ViewName}ViewModel()",
+      "    ",
+      "    var body: some View {",
+      "        $0",
+      "    }",
+      "}",
+      "",
+      "@MainActor",
+      "class ${1:ViewName}ViewModel: ObservableObject {",
+      "    @Published var ${2:items}: [${3:Item}] = []",
+      "    ",
+      "    func load() async {",
+      "        $4",
+      "    }",
+      "}",
+      "",
+      "#Preview {",
+      "    ${1:ViewName}()",
+      "}"
+    ],
+    "description": "SwiftUI View with ViewModel"
+  },
+  "State Property": {
+    "prefix": "@state",
+    "body": [
+      "@State private var ${1:name}: ${2:Bool} = ${3:false}"
+    ],
+    "description": "@State property"
+  },
+  "StateObject Property": {
+    "prefix": "@stateobj",
+    "body": [
+      "@StateObject private var ${1:viewModel} = ${2:ViewModel}()"
+    ],
+    "description": "@StateObject property"
+  },
+  "Binding Property": {
+    "prefix": "@bind",
+    "body": [
+      "@Binding var ${1:name}: ${2:Bool}"
+    ],
+    "description": "@Binding property"
+  },
+  "Environment Property": {
+    "prefix": "@env",
+    "body": [
+      "@Environment(\\.${1:dismiss}) private var ${2:dismiss}"
+    ],
+    "description": "@Environment property"
+  },
+  "NavigationStack": {
+    "prefix": "navstack",
+    "body": [
+      "NavigationStack {",
+      "    List(${1:items}) { ${2:item} in",
+      "        NavigationLink(value: ${2:item}) {",
+      "            Text(${2:item}.${3:name})",
+      "        }",
+      "    }",
+      "    .navigationTitle(\"${4:Title}\")",
+      "    .navigationDestination(for: ${5:Item}.self) { ${2:item} in",
+      "        ${6:DetailView}(${2:item}: ${2:item})",
+      "    }",
+      "}"
+    ],
+    "description": "NavigationStack with destination"
+  },
+  "Sheet Modifier": {
+    "prefix": "sheet",
+    "body": [
+      ".sheet(isPresented: \\$${1:showSheet}) {",
+      "    ${2:SheetContent}()",
+      "}"
+    ],
+    "description": "Sheet presentation modifier"
+  },
+  "Alert Modifier": {
+    "prefix": "alert",
+    "body": [
+      ".alert(\"${1:Title}\", isPresented: \\$${2:showAlert}) {",
+      "    Button(\"OK\") { }",
+      "} message: {",
+      "    Text(\"${3:Message}\")",
+      "}"
+    ],
+    "description": "Alert modifier"
+  },
+  "Task Modifier": {
+    "prefix": "task",
+    "body": [
+      ".task {",
+      "    await ${1:loadData}()",
+      "}"
+    ],
+    "description": "Task modifier for async work"
+  },
+  "Async Function": {
+    "prefix": "asyncfunc",
+    "body": [
+      "func ${1:fetchData}() async throws -> ${2:Data} {",
+      "    let url = URL(string: \"${3:https://api.example.com}\")!",
+      "    let (data, _) = try await URLSession.shared.data(from: url)",
+      "    return try JSONDecoder().decode(${2:Data}.self, from: data)",
+      "}"
+    ],
+    "description": "Async throwing function"
+  }
+}
