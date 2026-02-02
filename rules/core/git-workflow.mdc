@@ -42,6 +42,16 @@ Examples:
 - `fix/cart-duplicate-items`
 - `refactor/api-hooks`
 
+## What to Ignore (.gitignore)
+
+Never commit:
+- `node_modules/`, `Pods/`, `vendor/` - Dependencies (reinstall from lockfile)
+- `.env`, `.env.local` - Environment secrets
+- `dist/`, `build/`, `.next/` - Build outputs (regenerate from source)
+- `.DS_Store`, `Thumbs.db` - OS files
+- `DerivedData/`, `xcuserdata/` - Xcode user data
+- `coverage/` - Test coverage (regenerate)
+
 ## Pull Requests
 
 - Keep PRs focused on single concern
